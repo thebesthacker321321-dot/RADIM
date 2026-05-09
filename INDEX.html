@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RADIM — Legenda našich časů</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Bebas+Neue&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f4ead5;
+    --cream-dark: #e8dcc0;
+    --ink: #1a1410;
+    --blood: #8b1a1a;
+    --blood-dark: #5c0e0e;
+    --gold: #b8860b;
+    --gold-light: #d4a017;
+    --paper: #ede1c6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cormorant Garamond', serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(139,26,26,0.04) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(184,134,11,0.05) 0%, transparent 40%);
+  }
+
+  /* paper grain texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.4;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0 0.06 0 0 0 0.15 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ============ TOP BANNER ============ */
+  .top-banner {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 0.6rem 0;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--gold);
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 4rem 0 6rem;
+    position: relative;
+    border-bottom: 1px solid rgba(26,20,16,0.2);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--blood), transparent);
+  }
+
+  .hero-text {
+    padding-right: 3rem;
+  }
+
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--blood);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .eyebrow::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--blood);
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 14vw, 12rem);
+    line-height: 0.85;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    text-shadow: 4px 4px 0 var(--blood);
+  }
+
+  .hero h1 span {
+    display: block;
+    font-size: 0.4em;
+    color: var(--blood);
+    letter-spacing: 0.1em;
+    text-shadow: none;
+    margin-top: 0.5rem;
+  }
+
+  .hero-tagline {
+    font-style: italic;
+    font-size: 1.6rem;
+    color: var(--ink);
+    margin-bottom: 2rem;
+    max-width: 480px;
+    border-left: 3px solid var(--gold);
+    padding-left: 1.5rem;
+  }
+
+  .hero-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(26,20,16,0.2);
+    max-width: 480px;
+  }
+
+  .hero-meta div span {
+    display: block;
+    color: var(--blood);
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+
+  /* ============ PHOTO FRAME ============ */
+  .photo-frame {
+    position: relative;
+    aspect-ratio: 3/4;
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    box-shadow: 12px 12px 0 var(--blood);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .photo-frame::before {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(26,20,16,0.3);
+    pointer-events: none;
+  }
+
+  .photo-placeholder {
+    color: rgba(26,20,16,0.4);
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 2rem;
+  }
+
+  .photo-placeholder svg {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 1rem;
+    opacity: 0.3;
+  }
+
+  .photo-corner {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--gold);
+  }
+  .photo-corner.tl { top: 0; left: 0; border-right: none; border-bottom: none; }
+  .photo-corner.tr { top: 0; right: 0; border-left: none; border-bottom: none; }
+  .photo-corner.bl { bottom: 0; left: 0; border-right: none; border-top: none; }
+  .photo-corner.br { bottom: 0; right: 0; border-left: none; border-top: none; }
+
+  .photo-stamp {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    width: 120px;
+    height: 120px;
+    border: 3px solid var(--blood);
+    border-radius: 50%;
+    color: var(--blood);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transform: rotate(-12deg);
+    background: var(--cream);
+    line-height: 1.3;
+    z-index: 3;
+  }
+
+  /* ============ SECTIONS ============ */
+  section {
+    padding: 6rem 0;
+    border-bottom: 1px solid rgba(26,20,16,0.15);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-subtitle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--blood);
+    margin-bottom: 3rem;
+  }
+
+  .roman {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--gold);
+    margin-right: 1rem;
+    font-weight: 400;
+  }
+
+  /* ============ BIOGRAPHY ============ */
+  .bio-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .bio-sidebar {
+    position: sticky;
+    top: 2rem;
+    padding-right: 2rem;
+    border-right: 1px solid rgba(26,20,16,0.2);
+  }
+
+  .bio-sidebar h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+    color: var(--blood);
+  }
+
+  .bio-sidebar dl {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .bio-sidebar dt {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blood);
+    margin-top: 1rem;
+  }
+
+  .bio-sidebar dd {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .bio-text p {
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+    text-align: justify;
+  }
+
+  .bio-text p:first-of-type::first-letter {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    float: left;
+    line-height: 0.85;
+    margin: 0.1em 0.1em 0 0;
+    color: var(--blood);
+  }
+
+  .pullquote {
+    font-style: italic;
+    font-size: 1.8rem;
+    line-height: 1.3;
+    color: var(--blood-dark);
+    margin: 3rem 0;
+    padding: 2rem;
+    border-top: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+    text-align: center;
+  }
+
+  /* ============ STATS ============ */
+  .stats-section {
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .stats-section .section-title { color: var(--cream); }
+  .stats-section .section-subtitle { color: var(--gold-light); }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid rgba(244,234,213,0.2);
+  }
+
+  .stat {
+    padding: 3rem 2rem;
+    text-align: center;
+    border-right: 1px solid rgba(244,234,213,0.2);
+    border-bottom: 1px solid rgba(244,234,213,0.2);
+    position: relative;
+    transition: background 0.3s;
+  }
+
+  .stat:hover {
+    background: rgba(184,134,11,0.1);
+  }
+
+  .stat:nth-child(4n) { border-right: none; }
+  .stat:nth-last-child(-n+4) { border-bottom: none; }
+
+  .stat-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream-dark);
+  }
+
+  .stat-detail {
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--cream-dark);
+    margin-top: 0.5rem;
+    opacity: 0.7;
+  }
+
+  /* ============ AWARDS ============ */
+  .awards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .award {
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    padding: 2.5rem;
+    position: relative;
+    transition: transform 0.3s;
+  }
+
+  .award:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 8px 8px 0 var(--blood);
+  }
+
+  .award::before {
+    content: '★';
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 1.5rem;
+    color: var(--gold);
+  }
+
+  .award-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--blood);
+    margin-bottom: 0.75rem;
+  }
+
+  .award h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+    line-height: 1.1;
+  }
+
+  .award p {
+    font-size: 1rem;
+    color: rgba(26,20,16,0.75);
+    font-style: italic;
+  }
+
+  /* ============ HOBBIES ============ */
+  .hobbies-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-top: 3rem;
+  }
+
+  .hobby {
+    position: relative;
+  }
+
+  .hobby-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 6rem;
+    color: var(--gold);
+    line-height: 0.8;
+    opacity: 0.6;
+  }
+
+  .hobby h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    letter-spacing: 0.05em;
+    margin: 0.5rem 0 1rem;
+    color: var(--blood);
+  }
+
+  .hobby p {
+    font-size: 1.15rem;
+    margin-bottom: 1rem;
+  }
+
+  .hobby-photo {
+    aspect-ratio: 4/3;
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    margin-top: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(26,20,16,0.4);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    position: relative;
+  }
+
+  .hobby-photo::after {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px dashed rgba(26,20,16,0.2);
+  }
+
+  /* ============ QUOTES ============ */
+  .quotes-section {
+    background: var(--paper);
+    text-align: center;
+  }
+
+  .quotes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+    margin-top: 3rem;
+  }
+
+  .quote {
+    padding: 2rem 1rem;
+    position: relative;
+  }
+
+  .quote-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem;
+    line-height: 0.5;
+    color: var(--blood);
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+
+  .quote-text {
+    font-size: 1.3rem;
+    font-style: italic;
+    line-height: 1.4;
+    margin-bottom: 1.5rem;
+  }
+
+  .quote-attr {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blood);
+  }
+
+  /* ============ TESTIMONIALS ============ */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .testimonial {
+    background: var(--cream);
+    padding: 2rem;
+    border-left: 4px solid var(--blood);
+    position: relative;
+  }
+
+  .testimonial p {
+    font-size: 1.15rem;
+    font-style: italic;
+    margin-bottom: 1rem;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(26,20,16,0.2);
+  }
+
+  .testimonial-avatar {
+    width: 40px;
+    height: 40px;
+    background: var(--blood);
+    color: var(--cream);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+  }
+
+  .testimonial-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+  }
+
+  .testimonial-role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(26,20,16,0.6);
+  }
+
+  .testimonial-rating {
+    margin-left: auto;
+    color: var(--gold);
+    font-size: 1rem;
+  }
+
+  /* ============ TIMELINE ============ */
+  .timeline {
+    margin-top: 3rem;
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--blood);
+  }
+
+  .timeline-item {
+    margin-bottom: 2.5rem;
+    position: relative;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.4rem;
+    top: 0.5rem;
+    width: 12px;
+    height: 12px;
+    background: var(--gold);
+    border: 2px solid var(--blood);
+    border-radius: 50%;
+  }
+
+  .timeline-year {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    color: var(--blood);
+    letter-spacing: 0.05em;
+  }
+
+  .timeline-event {
+    font-size: 1.2rem;
+    margin-top: 0.25rem;
+  }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 4rem 0 2rem;
+    text-align: center;
+  }
+
+  footer h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+    color: var(--gold-light);
+  }
+
+  footer p {
+    font-style: italic;
+    margin-bottom: 2rem;
+    opacity: 0.8;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .footer-bottom {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(244,234,213,0.2);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.5;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; gap: 3rem; padding: 3rem 0; }
+    .hero-text { padding-right: 0; }
+    .bio-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .bio-sidebar { position: static; padding-right: 0; padding-bottom: 2rem; border-right: none; border-bottom: 1px solid rgba(26,20,16,0.2); }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(4n) { border-right: 1px solid rgba(244,234,213,0.2); }
+    .stat:nth-child(2n) { border-right: none; }
+    .awards-grid, .hobbies-grid, .quotes-grid, .testimonials-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ============ ANIMATIONS ============ */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-text > * { animation: fadeUp 0.8s ease-out backwards; }
+  .hero-text .eyebrow { animation-delay: 0.1s; }
+  .hero-text h1 { animation-delay: 0.2s; }
+  .hero-text .hero-tagline { animation-delay: 0.4s; }
+  .hero-text .hero-meta { animation-delay: 0.6s; }
+  .photo-frame { animation: fadeUp 1s ease-out 0.3s backwards; }
+</style>
+</head>
+<body>
+
+<div class="top-banner">
+  Oficiální životopisný portál · Edice MMXXVI · Vydáno s posvěcením rady
+</div>
+
+<div class="container">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-text">
+      <div class="eyebrow">Kapitola I — Úvod do legendy</div>
+      <h1>RADIM<span>— muž · mýtus · hrdina —</span></h1>
+      <p class="hero-tagline">
+        „Někteří se rodí, aby přežili. On se narodil, aby vládl tunelům."
+      </p>
+      <div class="hero-meta">
+        <div><span>Status</span>Aktivní</div>
+        <div><span>Klasifikace</span>Hrdina I. třídy</div>
+        <div><span>Lokace</span>Utajeno</div>
+      </div>
+    </div>
+    <div class="photo-frame">
+      <span class="photo-corner tl"></span>
+      <span class="photo-corner tr"></span>
+      <span class="photo-corner bl"></span>
+      <span class="photo-corner br"></span>
+      <div class="photo-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <circle cx="9" cy="9" r="2"/>
+          <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+        </svg>
+        Místo pro portrét<br>hrdiny
+      </div>
+      <div class="photo-stamp">Ověřeno<br>archivem</div>
+    </div>
+  </section>
+
+  <!-- ============ BIOGRAPHY ============ -->
+  <section>
+    <div class="section-subtitle"><span class="roman">II.</span>Životopis</div>
+    <h2 class="section-title">Pravdivý příběh muže jménem Radim</h2>
+
+    <div class="bio-grid">
+      <aside class="bio-sidebar">
+        <h3>Základní údaje</h3>
+        <dl>
+          <dt>Jméno</dt>
+          <dd>Radim</dd>
+          <dt>Výška</dt>
+          <dd>173 cm <em>(ideální taktická)</em></dd>
+          <dt>Hmotnost</dt>
+          <dd>60 kg <em>(čistá podstata)</em></dd>
+          <dt>Národnost</dt>
+          <dd>Česká</dd>
+          <dt>Specializace</dt>
+          <dd>Roleplay · Metro · taktické přežití</dd>
+          <dt>Hodnocení</dt>
+          <dd>★★★★★</dd>
+        </dl>
+      </aside>
+
+      <div class="bio-text">
+        <p>
+          O Radimovi se vypráví mnoho. Některé příběhy jsou pravdivé. Jiné jsou ještě pravdivější.
+          Co však zůstává nezpochybnitelné — a co potvrzují všichni, kdo měli to štěstí být v jeho přítomnosti —
+          je skutečnost, že se mezi námi narodil muž, jakého česká země nepamatuje od dob obrozenců.
+        </p>
+        <p>
+          Již od útlého věku projevoval Radim mimořádné schopnosti. Zatímco jiné děti se učily chodit, on
+          již plánoval taktické úniky z metra. Zatímco jeho vrstevníci stavěli z kostek hrady, on
+          v hlavě budoval složité narativní světy s rozvětvenými příběhovými liniemi a postavami, jejichž
+          motivace by zahanbila i samotného Dostojevského.
+        </p>
+        <p class="pullquote">
+          „Není to jen člověk. Je to celý fenomén — pečlivě zabalený do 60 kilogramů čisté potenciální energie."
+        </p>
+        <p>
+          V dospívání se Radim stal pojmem. Jeho výška 173 centimetrů — kterou odborníci dnes označují
+          za <em>ideální taktickou</em> — mu umožňuje pohybovat se v prostředí s elegancí, která je nedostupná
+          jak příliš velkým, tak příliš malým. Není ani jedním. Je tím správným.
+        </p>
+        <p>
+          Dnes je Radim nepostradatelnou součástí komunity, která jej obdivuje. Jeho roleplayové výkony
+          jsou předmětem akademických rozborů. Jeho průchody Metrem se přepisují do učebnic. A jeho
+          přítomnost — pouhá přítomnost — uklidňuje místnost a zvyšuje kolektivní IQ až o 12 bodů.
+        </p>
+      </div>
+    </div>
+  </section>
+</div>
+
+  <!-- ============ STATS ============ -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="section-subtitle"><span class="roman">III.</span>Technická specifikace</div>
+      <h2 class="section-title">Hrdina v číslech</h2>
+
+      <div class="stats-grid" style="margin-top: 3rem;">
+        <div class="stat">
+          <div class="stat-value">173</div>
+          <div class="stat-label">Centimetrů výšky</div>
+          <div class="stat-detail">přesně tolik, kolik je potřeba</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">60</div>
+          <div class="stat-label">Kilogramů hmotnosti</div>
+          <div class="stat-detail">žádný gram navíc, žádný méně</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">∞</div>
+          <div class="stat-label">Roleplay zkušeností</div>
+          <div class="stat-detail">nelze spočítat</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">100%</div>
+          <div class="stat-label">Úspěšnost v Metru</div>
+          <div class="stat-detail">tunely se ho bojí</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">XII</div>
+          <div class="stat-label">Bodů zvýšení IQ místnosti</div>
+          <div class="stat-detail">při jeho příchodu</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">★★★★★</div>
+          <div class="stat-label">Hodnocení současníků</div>
+          <div class="stat-detail">jednomyslné</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">001</div>
+          <div class="stat-label">Pořadí v žebříčku</div>
+          <div class="stat-detail">druhé místo neexistuje</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">MMXXVI</div>
+          <div class="stat-label">Rok jeho éry</div>
+          <div class="stat-detail">a všechny následující</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<div class="container">
+
+  <!-- ============ AWARDS ============ -->
+  <section>
+    <div class="section-subtitle"><span class="roman">IV.</span>Vyznamenání</div>
+    <h2 class="section-title">Síň cti a slávy</h2>
+
+    <div class="awards-grid">
+      <div class="award">
+        <div class="award-year">MMXXIII</div>
+        <h3>Zlatý plynová maska</h3>
+        <p>Za výjimečné zásluhy v oboru post-apokalyptického přežití a mistrovské zvládnutí mutantů. Udělila Asociace tunelových badatelů.</p>
+      </div>
+      <div class="award">
+        <div class="award-year">MMXXIV</div>
+        <h3>Roleplayér roku</h3>
+        <p>Za vytvoření postavy tak komplexní, že o ní byla obhájena bakalářská práce. Cena se uděluje pouze v letech, kdy se objeví hodný kandidát.</p>
+      </div>
+      <div class="award">
+        <div class="award-year">MMXXIV</div>
+        <h3>Cena za nepřekonanou vytrvalost</h3>
+        <p>Za odehrání jednoho sezení po dobu, kterou odmítáme zveřejnit z důvodu ochrany veřejnosti. Pamětníci dosud mlčí.</p>
+      </div>
+      <div class="award">
+        <div class="award-year">MMXXV</div>
+        <h3>Řád taktického vzrůstu</h3>
+        <p>Udělen za dokonalé využití fyzických parametrů 173 cm a 60 kg v náročných herních situacích. Jediný jeho držitel.</p>
+      </div>
+      <div class="award">
+        <div class="award-year">MMXXV</div>
+        <h3>Stříbrný kompas</h3>
+        <p>Za neomylnou orientaci v tunelech moskevského metra, ve kterých nikdy nebyl. Vědci to dosud nedokáží vysvětlit.</p>
+      </div>
+      <div class="award">
+        <div class="award-year">MMXXVI</div>
+        <h3>Vavřín hrdiny současnosti</h3>
+        <p>Nejvyšší ocenění udělované každoročně osobnosti, která svou pouhou existencí zlepšuje národní morálku. Letošní laureát: bez překvapení.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOBBIES ============ -->
+  <section>
+    <div class="section-subtitle"><span class="roman">V.</span>Posvátná řemesla</div>
+    <h2 class="section-title">Disciplíny, ve kterých je nepřekonatelný</h2>
+
+    <div class="hobbies-grid">
+      <div class="hobby">
+        <div class="hobby-number">01</div>
+        <h3>Roleplay</h3>
+        <p>
+          Tam, kde obyčejní hráči vidí pouhý kostkový hod, Radim vidí příležitost k vykreslení
+          mnohovrstevnaté postavy s vlastním vnitřním konfliktem, traumatem z dětství a oblíbeným
+          druhem kávy. Jeho postavy jsou tak hluboké, že je geologové studují.
+        </p>
+        <p>
+          „Když Radim začne mluvit jako jeho postava, přestává být v místnosti. Je tam ona. A ona má co říct."
+        </p>
+        <div class="hobby-photo">
+          <span style="position: relative; z-index: 1;">[ Místo pro fotografii v plné akci ]</span>
+        </div>
+      </div>
+
+      <div class="hobby">
+        <div class="hobby-number">02</div>
+        <h3>Metro</h3>
+        <p>
+          V postapokalyptických tunelech metra se Radim cítí jako doma — pravděpodobně proto, že
+          v jiném životě tunelům vládl. Nehraje hru. Hra hraje jeho. Mutanti se mu vyhýbají a knihy
+          o jeho průchodech se píší samy.
+        </p>
+        <p>
+          Jeho rekord v dokončení nejtěžšího obtížnostního stupně bez jediného zásahu zůstává neoficiálně
+          neporažen. Oficiálně rovněž — protože se na něj nikdo neodvážil.
+        </p>
+        <div class="hobby-photo">
+          <span style="position: relative; z-index: 1;">[ Místo pro snímek z tunelů ]</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+  <!-- ============ QUOTES ============ -->
+  <section class="quotes-section">
+    <div class="container">
+      <div class="section-subtitle"><span class="roman">VI.</span>Citáty velikána</div>
+      <h2 class="section-title">Slova, jež zůstanou</h2>
+
+      <div class="quotes-grid">
+        <div class="quote">
+          <div class="quote-mark">„</div>
+          <p class="quote-text">
+            Neboj se temných tunelů. Boj se toho, co v nich potkáš, až tam přijdu já.
+          </p>
+          <div class="quote-attr">— Radim, na téma odvahy</div>
+        </div>
+        <div class="quote">
+          <div class="quote-mark">„</div>
+          <p class="quote-text">
+            Život je jako roleplay. Nejdůležitější je zůstat ve své roli, když ostatní opouštějí svou.
+          </p>
+          <div class="quote-attr">— Radim, na téma vytrvalosti</div>
+        </div>
+        <div class="quote">
+          <div class="quote-mark">„</div>
+          <p class="quote-text">
+            Sto sedmdesát tři je číslo. Šedesát je číslo. Já jsem víc než čísla.
+          </p>
+          <div class="quote-attr">— Radim, na téma identity</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<div class="container">
+
+  <!-- ============ TIMELINE ============ -->
+  <section>
+    <div class="section-subtitle"><span class="roman">VII.</span>Časová osa</div>
+    <h2 class="section-title">Klíčové okamžiky éry</h2>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-year">Rok narození</div>
+        <div class="timeline-event">Svět ještě netuší, co se právě stalo. Brzy to zjistí.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">První slovo</div>
+        <div class="timeline-event">Údajně to bylo „taktika". Rodina to dosud popírá.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">První roleplay sezení</div>
+        <div class="timeline-event">Vytvořil postavu tak věrohodnou, že se jeho dungeon master začal omlouvat za výtvor svého světa.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">První průchod Metrem</div>
+        <div class="timeline-event">Hra mu v určitém okamžiku přestala vzdorovat. Od té doby je opatrná.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">Současnost</div>
+        <div class="timeline-event">Nachází se v aktivní fázi své éry. Konec se nepředpokládá.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">Budoucnost</div>
+        <div class="timeline-event">Klasifikováno. Bude vydáno v patřičnou chvíli.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section>
+    <div class="section-subtitle"><span class="roman">VIII.</span>Hlasy obdivovatelů</div>
+    <h2 class="section-title">Co o něm říkají ti, kdo ho znají</h2>
+
+    <div class="testimonials-grid">
+      <div class="testimonial">
+        <p>
+          „Hrál jsem s ním jeden roleplay. Bylo to před třemi lety. Dodnes o tom mluvím
+          v terapii — pozitivně. Absolutně pozitivně. Změnilo mi to život."
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">P</div>
+          <div>
+            <div class="testimonial-name">Pavel K.</div>
+            <div class="testimonial-role">Spoluhráč · 7 let</div>
+          </div>
+          <div class="testimonial-rating">★★★★★</div>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <p>
+          „Sledoval jsem jeho průchod Metrem. Nemluvili jsme spolu týden po něm. Bylo
+          to příliš silné. Stále si myslím, že to bylo nezapomenutelné."
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">J</div>
+          <div>
+            <div class="testimonial-name">Jana M.</div>
+            <div class="testimonial-role">Svědek · očitý</div>
+          </div>
+          <div class="testimonial-rating">★★★★★</div>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <p>
+          „Měřím 188 cm. Když stojím vedle něj, cítím se mnohem méně významný. Jeho 173 cm
+          je důstojnější než moje výška. Něčemu mě to naučilo."
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">T</div>
+          <div>
+            <div class="testimonial-name">Tomáš H.</div>
+            <div class="testimonial-role">Anonymní obdivovatel</div>
+          </div>
+          <div class="testimonial-rating">★★★★★</div>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <p>
+          „Nejsem jeho fanouškem. Jsem jeho student. Jeho život je má učebnice. Ráno
+          vstávám a ptám se: <em>co by udělal Radim?</em> A pak to dělám hůř."
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">M</div>
+          <div>
+            <div class="testimonial-name">Martin V.</div>
+            <div class="testimonial-role">Žák moudrosti</div>
+          </div>
+          <div class="testimonial-rating">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="container">
+      <h2>RADIM</h2>
+      <p>
+        Tato stránka vznikla jako poklona muži, jehož přínos pro herní komunitu, roleplayovou kulturu
+        a obecnou kvalitu místností, do kterých vstoupí, nelze vyčíslit.
+      </p>
+      <div class="footer-bottom">
+        Oficiální životopisný portál · MMXXVI · Vydáno s láskou · Všechna práva vyhrazena hrdinovi
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
